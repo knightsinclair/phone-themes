@@ -1,0 +1,44 @@
+name: Build APK
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk PhoneThemes.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhoneThemes-apk
+          path: PhoneThemes.apk
+
+      # On main, refresh a "latest" release so the APK can be downloaded straight from the phone.
+      - name: Publish latest release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Phone Themes (latest build)
+          body: Download PhoneThemes.apk on your phone and open it to install.
+          files: PhoneThemes.apk
+          make_latest: true
