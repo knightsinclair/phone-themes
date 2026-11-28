@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone Themes</string>
+    <string name="widget_label">Phone Themes picture</string>
+    <string name="widget_description">One of your widget designs, in any colourway</string>
+</resources>
