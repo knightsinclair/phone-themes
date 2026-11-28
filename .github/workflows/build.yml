@@ -32,9 +32,9 @@ jobs:
           name: PhoneThemes-apk
           path: PhoneThemes.apk
 
-      # On main, refresh a "latest" release so the APK can be downloaded straight from the phone.
+      # On main (and the build branch), refresh a "latest" release so the APK can be downloaded straight from the phone.
       - name: Publish latest release
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/project-thread-jczrkg'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
